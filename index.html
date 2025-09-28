@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Reto Semanal 3</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+         .checkout-container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .shipping-method-section {
+            padding: 15px;
+        }
+        .shipping-option {
+            margin-bottom: 8px;
+        }
+        .place-order-button {
+            padding: 10px 15px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="checkout-container">
+        <h1>Checkout</h1>
+
+        <form action="/process-order" method="POST">
+            
+            <section class="payment-method-section">
+                <label for="payment-method-select">Payment Method</label>
+                
+                <select id="payment-method-select" name="payment-method">
+                    <option value="visa-4566" selected>Visa Ending in 4566</option>
+                    <option value="amex-9122">American Express Ending in 9122</option>
+                    <option value="discover-9865">Discover Ending in 9865</option>
+                </select>
+            </section>
+
+            <hr>
+
+            <fieldset class="shipping-method-section">
+                <legend>Shipping Method</legend>
+                
+                <div class="shipping-option">
+                    <input type="radio" id="free-2day" name="shipping-method" value="free-2day" checked>
+                    <label for="free-2day">FREE - 2 Day Shipping</label>
+                </div>
+
+                <div class="shipping-option">
+                    <input type="radio" id="standard-4-5day" name="shipping-method" value="standard-4-5day">
+                    <label for="standard-4-5day">Standard Shipping (4-5 Business Days)</label>
+                </div>
+
+                <div class="shipping-option">
+                    <input type="radio" id="free-norush" name="shipping-method" value="free-norush">
+                    <label for="free-norush">FREE - No Rush Shipping (5 Business Days)</label>
+                </div>
+            </fieldset>
+
+            <hr>
+
+            <section class="gift-option-section">
+                <div class="gift-checkbox">
+                    <input type="checkbox" id="is-gift" name="is-gift">
+                    <label for="is-gift">This is a gift</label>
+                </div>
+            </section>
+
+            <div class="submit-action">
+                <button type="submit" class="place-order-button">Place Your Order</button>
+            </div>
+
+        </form>
+    </main>
+
+</body>
+</html>
